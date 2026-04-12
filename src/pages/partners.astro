@@ -1,0 +1,202 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SponsorTier from '../components/SponsorTier.astro';
+import { SHOWS, SPONSOR_TIERS, SITE } from '../lib/config';
+---
+
+<BaseLayout
+  title="Partners — Hoku.fm"
+  description="Partner with Hawai'i's independent media network. Reach the audiences legacy broadcast is losing."
+>
+  <!-- Hero -->
+  <section class="py-20 bg-black text-white">
+    <div class="section-container max-w-3xl">
+      <h1 class="text-4xl sm:text-5xl font-black text-white leading-tight mb-4">
+        Partner with Hawai&#x02BB;i&#x2019;s independent media network.
+      </h1>
+      <p class="text-xl text-white/60">
+        Reach the audiences legacy broadcast is losing.
+      </p>
+    </div>
+  </section>
+
+  <!-- The Opportunity -->
+  <section class="py-16">
+    <div class="section-container">
+      <h2 class="text-2xl font-bold mb-4">The opportunity</h2>
+      <p class="text-charcoal leading-relaxed max-w-2xl mb-10">
+        Hawai&#x02BB;i&#x2019;s media landscape is shifting. Legacy broadcast audiences are aging out.
+        Print readership is declining. But the demand for quality local journalism has never
+        been higher. Hoku.fm is built for the audiences that legacy media is leaving behind.
+      </p>
+
+      <!-- Stats -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-sand rounded-lg p-6 text-center">
+          <p class="text-4xl font-black text-black">1.44M</p>
+          <p class="text-sm text-slate mt-1">Hawai&#x02BB;i population</p>
+        </div>
+        <div class="bg-sand rounded-lg p-6 text-center">
+          <p class="text-4xl font-black text-black">598K</p>
+          <p class="text-sm text-slate mt-1">HNN Instagram followers</p>
+        </div>
+        <div class="bg-sand rounded-lg p-6 text-center">
+          <p class="text-4xl font-black text-gold">0</p>
+          <p class="text-sm text-slate mt-1">Independent digital-native networks</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Shows -->
+  <section class="py-16 bg-sand">
+    <div class="section-container">
+      <h2 class="text-2xl font-bold mb-8">The shows</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {SHOWS.map((show) => (
+          <div class="bg-white rounded-lg p-6 border border-slate/10">
+            <div class={`w-10 h-1 mb-4 rounded ${show.accentColor === 'ocean' ? 'bg-ocean' : 'bg-gold'}`} />
+            <h3 class="text-xl font-black mb-1">{show.name}</h3>
+            <p class="text-sm text-slate italic mb-3">{show.tagline}</p>
+            <p class="text-sm text-charcoal leading-relaxed">{show.description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Audience -->
+  <section class="py-16">
+    <div class="section-container max-w-3xl">
+      <h2 class="text-2xl font-bold mb-4">The audience</h2>
+      <p class="text-charcoal leading-relaxed mb-8">
+        Our target demographic: adults 25-54, multiethnic, digitally native, and civically engaged.
+        These are the voters, consumers, and community leaders who want more than surface-level
+        headlines.
+      </p>
+
+      <h3 class="text-lg font-bold mb-4">Year 1 targets</h3>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="border border-slate/20 rounded-lg p-4">
+          <p class="text-2xl font-black text-black">50K</p>
+          <p class="text-sm text-slate">Monthly video views</p>
+        </div>
+        <div class="border border-slate/20 rounded-lg p-4">
+          <p class="text-2xl font-black text-black">75K</p>
+          <p class="text-sm text-slate">Social followers</p>
+        </div>
+        <div class="border border-slate/20 rounded-lg p-4">
+          <p class="text-2xl font-black text-black">20K</p>
+          <p class="text-sm text-slate">Newsletter subscribers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2026 Election -->
+  <section class="py-16 bg-navy text-white">
+    <div class="section-container max-w-3xl">
+      <h2 class="text-2xl font-bold text-white mb-4">2026 election coverage</h2>
+      <p class="text-white/70 leading-relaxed">
+        2026 brings a pivotal election cycle for Hawai&#x02BB;i — from the Governor&#x2019;s race to
+        critical legislative seats and county council races across the islands. Hoku.fm will be
+        the go-to source for independent, in-depth election coverage. Sponsors get front-row
+        placement during the highest-engagement period in local media.
+      </p>
+    </div>
+  </section>
+
+  <!-- Sponsorship Packages -->
+  <section class="py-16">
+    <div class="section-container">
+      <h2 class="text-2xl font-bold mb-2">Sponsorship packages</h2>
+      <p class="text-slate mb-10">Founding partner rates — limited availability.</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        {SPONSOR_TIERS.map((tier) => (
+          <SponsorTier
+            name={tier.name}
+            price={tier.price}
+            period={tier.period}
+            features={tier.features}
+            highlighted={tier.highlighted}
+            ctaText="Become a partner"
+          />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA + Contact Form -->
+  <section class="py-16 bg-sand">
+    <div class="section-container max-w-2xl">
+      <h2 class="text-3xl font-black text-center mb-2">Become a founding partner.</h2>
+      <p class="text-center text-slate mb-10">
+        Reach out to start the conversation. Or email us directly at
+        <a href={`mailto:${SITE.email}`} class="text-gold hover:underline">{SITE.email}</a>.
+      </p>
+
+      <form
+        name="partner-inquiry"
+        method="POST"
+        data-netlify="true"
+        class="space-y-4"
+      >
+        <input type="hidden" name="form-name" value="partner-inquiry" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="name" class="block text-sm font-medium text-charcoal mb-1">Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              required
+              class="w-full px-4 py-3 rounded border border-slate/20 bg-white
+                     focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"
+            />
+          </div>
+          <div>
+            <label for="company" class="block text-sm font-medium text-charcoal mb-1">Company</label>
+            <input
+              type="text"
+              id="company"
+              name="company"
+              class="w-full px-4 py-3 rounded border border-slate/20 bg-white
+                     focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="email" class="block text-sm font-medium text-charcoal mb-1">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            required
+            class="w-full px-4 py-3 rounded border border-slate/20 bg-white
+                   focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold"
+          />
+        </div>
+
+        <div>
+          <label for="message" class="block text-sm font-medium text-charcoal mb-1">Message</label>
+          <textarea
+            id="message"
+            name="message"
+            rows={4}
+            class="w-full px-4 py-3 rounded border border-slate/20 bg-white
+                   focus:outline-none focus:ring-2 focus:ring-gold/50 focus:border-gold resize-y"
+          ></textarea>
+        </div>
+
+        <div class="text-center pt-2">
+          <button type="submit" class="btn-primary">
+            Send inquiry
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</BaseLayout>

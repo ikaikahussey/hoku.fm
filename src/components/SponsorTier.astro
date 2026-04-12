@@ -1,0 +1,63 @@
+---
+interface Props {
+  name: string;
+  price: string;
+  period: string;
+  features: readonly string[];
+  highlighted?: boolean;
+  ctaText?: string;
+}
+
+const {
+  name,
+  price,
+  period,
+  features,
+  highlighted = false,
+  ctaText = 'Get started',
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    'rounded-lg p-8 flex flex-col h-full',
+    highlighted
+      ? 'border-2 border-gold bg-white shadow-lg relative'
+      : 'border border-slate/20 bg-white',
+  ]}
+>
+  {highlighted && (
+    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-gold text-black text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
+      Most Popular
+    </span>
+  )}
+
+  <h3 class="text-xl font-black text-black mb-1">{name}</h3>
+  <div class="mb-6">
+    <span class="text-3xl font-black text-black">{price}</span>
+    <span class="text-slate text-sm ml-1">/ {period}</span>
+  </div>
+
+  <ul class="space-y-3 mb-8 flex-1">
+    {features.map((feature) => (
+      <li class="flex items-start gap-2 text-sm text-charcoal">
+        <svg class="w-5 h-5 text-gold flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+        {feature}
+      </li>
+    ))}
+  </ul>
+
+  <a
+    href={`mailto:partnerships@hoku.fm?subject=${encodeURIComponent(`${name} Partnership Inquiry`)}`}
+    class:list={[
+      'block text-center py-3 px-6 rounded font-semibold transition-colors',
+      highlighted
+        ? 'bg-gold text-black hover:bg-yellow-600'
+        : 'border-2 border-black text-black hover:bg-black hover:text-white',
+    ]}
+  >
+    {ctaText}
+  </a>
+</div>

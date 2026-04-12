@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Logo from '../components/Logo.astro';
+---
+
+<BaseLayout title="Page Not Found — Hoku.fm" description="The page you're looking for doesn't exist.">
+  <section class="flex flex-col items-center justify-center py-32 text-center">
+    <Logo variant="mark" color="black" size={64} class="mb-8 opacity-30" />
+    <h1 class="text-5xl font-black text-black mb-4">404</h1>
+    <p class="text-lg text-slate mb-8">Page not found.</p>
+    <a href="/" class="btn-primary">
+      Back to Hoku.fm
+    </a>
+  </section>
+</BaseLayout>

@@ -1,0 +1,45 @@
+---
+interface Props {
+  variant?: 'mark' | 'lockup';
+  color?: 'black' | 'white';
+  size?: number;
+  class?: string;
+}
+
+const { variant = 'lockup', color = 'black', size = 36, class: className = '' } = Astro.props;
+
+// Import assets — Astro optimises these at build time
+import compassWhite from '../assets/hoku-compass-mark.svg';
+import compassBlack from '../assets/hoku-compass-mark-black.svg';
+
+const markSrc = color === 'white' ? compassWhite.src : compassBlack.src;
+---
+
+{variant === 'mark' ? (
+  <img
+    src={markSrc}
+    alt="Hoku.fm"
+    width={size}
+    height={size}
+    class:list={['inline-block', className]}
+  />
+) : (
+  <a href="/" class:list={['inline-flex items-center gap-2 no-underline', className]}>
+    <img
+      src={markSrc}
+      alt=""
+      width={size}
+      height={size}
+      class="inline-block"
+    />
+    <span
+      class:list={[
+        'text-lg tracking-tight leading-none',
+        color === 'white' ? 'text-white' : 'text-black',
+      ]}
+      style={`font-size: ${size * 0.55}px;`}
+    >
+      <span class="font-black">HOKU</span><span class="font-light">FM</span>
+    </span>
+  </a>
+)}

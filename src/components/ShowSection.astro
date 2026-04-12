@@ -1,0 +1,69 @@
+---
+/**
+ * ShowSection — renders a flagship show feature block.
+ *
+ * This component is fully functional but is NOT rendered on any public page
+ * yet. Uncomment the usage in index.astro when a show launches.
+ */
+interface Props {
+  name: string;
+  tagline: string;
+  description: string;
+  accentColor?: 'gold' | 'ocean';
+  youtubePlaylistId?: string;
+  podcastFeedUrl?: string;
+}
+
+const {
+  name,
+  tagline,
+  description,
+  accentColor = 'gold',
+  youtubePlaylistId = '',
+  podcastFeedUrl = '',
+} = Astro.props;
+
+const borderClass = accentColor === 'ocean' ? 'border-ocean' : 'border-gold';
+const bgClass = accentColor === 'ocean' ? 'bg-ocean/5' : 'bg-gold/5';
+---
+
+<section class:list={['py-16', bgClass]}>
+  <div class="section-container">
+    <div class:list={['border-l-4 pl-6', borderClass]}>
+      <p class="text-sm font-semibold uppercase tracking-wider text-slate mb-1">
+        Show
+      </p>
+      <h2 class="text-3xl font-black text-black mb-2">{name}</h2>
+      <p class="text-lg text-slate italic mb-4">{tagline}</p>
+      <p class="text-charcoal leading-relaxed max-w-2xl mb-8">{description}</p>
+    </div>
+
+    <!-- Episode embed placeholder -->
+    {youtubePlaylistId ? (
+      <div class="mt-6 aspect-video max-w-2xl bg-black/5 rounded-lg flex items-center justify-center">
+        <p class="text-slate text-sm">YouTube embed: {youtubePlaylistId}</p>
+      </div>
+    ) : (
+      <div class="mt-6 aspect-video max-w-2xl bg-black/5 rounded-lg flex items-center justify-center">
+        <p class="text-slate text-sm">Episode embed — coming soon</p>
+      </div>
+    )}
+
+    <!-- Episode list placeholder -->
+    <div class="mt-8 max-w-2xl">
+      <h3 class="text-sm font-semibold uppercase tracking-wider text-slate mb-4">
+        Recent Episodes
+      </h3>
+      <div class="space-y-3">
+        {[1, 2, 3].map(() => (
+          <div class="h-16 bg-black/5 rounded animate-pulse" />
+        ))}
+      </div>
+      {podcastFeedUrl && (
+        <p class="mt-4 text-sm text-slate">
+          Subscribe: <a href={podcastFeedUrl} class="text-gold hover:underline">Podcast Feed</a>
+        </p>
+      )}
+    </div>
+  </div>
+</section>

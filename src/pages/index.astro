@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NewsFeed from '../components/NewsFeed.tsx';
+import { SITE } from '../lib/config';
+---
+
+<BaseLayout
+  title={SITE.title}
+  description={SITE.description}
+>
+  <!-- Hero -->
+  <section class="bg-black text-white py-10">
+    <div class="section-container">
+      <h1 class="text-3xl sm:text-4xl font-black text-white tracking-tight">
+        Hawai&#x02BB;i News, Connected
+      </h1>
+      <p class="mt-2 text-white/60 text-lg max-w-xl">
+        Curated headlines from across the islands. Aggregated by machine, edited by humans.
+      </p>
+    </div>
+  </section>
+
+  <!-- News Feed -->
+  <section class="py-8">
+    <div class="section-container">
+      <NewsFeed client:load />
+    </div>
+  </section>
+
+  {/*
+    ============================================
+    SHOW SECTION: THE BRIEFING
+    Uncomment when show launches (target: June 2026)
+    ============================================
+  */}
+  {/*
+  <ShowSection
+    name="The Briefing"
+    tagline="Hard-hitting news and political analysis"
+    description="Deep dives on the issues legacy media skims. The essential show for the 2026 election cycle."
+    accentColor="gold"
+    youtubePlaylistId=""
+    podcastFeedUrl=""
+  />
+  */}
+
+  {/*
+    ============================================
+    SHOW SECTION: THE LINEUP
+    Uncomment when show launches (target: August 2026)
+    ============================================
+  */}
+  {/*
+  <ShowSection
+    name="The Lineup"
+    tagline="Hawai'i sports, unfiltered"
+    description="The only dedicated sports show covering all of Hawai'i's teams, athletes, and stories — from UH to high school to the surf."
+    accentColor="gold"
+    youtubePlaylistId=""
+    podcastFeedUrl=""
+  />
+  */}
+
+  {/*
+    ============================================
+    SHOW SECTION: TALK STORY
+    Uncomment when show launches (target: September 2026)
+    ============================================
+  */}
+  {/*
+  <ShowSection
+    name="Talk Story"
+    tagline="Community voices, real conversations"
+    description="Long-form interviews and roundtable discussions with the people shaping Hawai'i's future."
+    accentColor="ocean"
+    youtubePlaylistId=""
+    podcastFeedUrl=""
+  />
+  */}
+</BaseLayout>

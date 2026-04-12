@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SHOWS, SITE } from '../lib/config';
+---
+
+<BaseLayout
+  title="About — Hoku.fm"
+  description="Hoku.fm is Hawai'i's independent media network. Rooted in Hawaiian values, built for all of Hawai'i."
+>
+  <!-- Mission -->
+  <section class="py-16 bg-black text-white">
+    <div class="section-container max-w-3xl">
+      <h1 class="text-4xl sm:text-5xl font-black text-white leading-tight mb-6">
+        Hawai&#x02BB;i&#x2019;s independent media network.
+      </h1>
+      <p class="text-xl text-white/70 leading-relaxed">
+        Rooted in Hawaiian values, built for all of Hawai&#x02BB;i. Hoku.fm connects you to the stories
+        that matter across the islands — aggregated from dozens of sources, curated by our editorial
+        team, and delivered through shows that go deeper than the headline.
+      </p>
+    </div>
+  </section>
+
+  <!-- What we do -->
+  <section class="py-16">
+    <div class="section-container max-w-3xl">
+      <h2 class="text-2xl font-bold mb-6">What we do</h2>
+      <div class="prose prose-charcoal max-w-none space-y-4 text-charcoal leading-relaxed">
+        <p>
+          The Hawai&#x02BB;i media landscape is fractured. Legacy broadcast stations are consolidating.
+          Print newsrooms have shrunk. Community stories fall through the cracks. Hoku.fm was
+          built to fill that gap.
+        </p>
+        <p>
+          Our news aggregation engine monitors dozens of local sources — from the Honolulu Star-Advertiser
+          and Hawai&#x02BB;i Public Radio to community outlets and hyperlocal blogs — and clusters related
+          coverage so you can see the full picture, not just one outlet&#x2019;s take.
+        </p>
+        <p>
+          Every story that appears on Hoku.fm has been reviewed by our editorial team.
+          We don&#x2019;t just republish — we curate, contextualize, and connect.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Shows -->
+  <section class="py-16 bg-sand">
+    <div class="section-container">
+      <h2 class="text-2xl font-bold mb-8">Our Shows</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {SHOWS.map((show) => (
+          <div class="bg-white rounded-lg p-6 border border-slate/10">
+            <div class={`w-10 h-1 mb-4 rounded ${show.accentColor === 'ocean' ? 'bg-ocean' : 'bg-gold'}`} />
+            <h3 class="text-xl font-black mb-1">{show.name}</h3>
+            <p class="text-sm text-slate italic mb-3">{show.tagline}</p>
+            <p class="text-sm text-charcoal leading-relaxed">{show.description}</p>
+            <p class="text-xs text-slate/60 mt-4">Launching {show.launchTarget}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Team -->
+  <section class="py-16">
+    <div class="section-container max-w-3xl">
+      <h2 class="text-2xl font-bold mb-8">Our Team</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+        <!-- Placeholder bios — replace with Airtable data when available -->
+        <div class="flex gap-4">
+          <div class="w-16 h-16 rounded-full bg-sand flex-shrink-0 flex items-center justify-center text-slate text-xl font-bold">
+            IH
+          </div>
+          <div>
+            <h3 class="font-bold text-black">Ikaika Hussey</h3>
+            <p class="text-sm text-slate">Founder & Executive Producer</p>
+            <p class="text-sm text-charcoal mt-1 leading-relaxed">
+              Publisher, journalist, and media entrepreneur based in Kalihi, Honolulu.
+            </p>
+          </div>
+        </div>
+        <div class="flex gap-4">
+          <div class="w-16 h-16 rounded-full bg-sand flex-shrink-0 flex items-center justify-center text-slate text-xl font-bold">
+            +
+          </div>
+          <div>
+            <h3 class="font-bold text-black">Join Us</h3>
+            <p class="text-sm text-slate">We&#x2019;re building the team</p>
+            <p class="text-sm text-charcoal mt-1 leading-relaxed">
+              Interested in independent media in Hawai&#x02BB;i?
+              <a href={`mailto:${SITE.email}`} class="text-gold hover:underline">Get in touch</a>.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kalihi -->
+  <section class="py-16 bg-navy text-white">
+    <div class="section-container max-w-3xl">
+      <h2 class="text-2xl font-bold text-white mb-4">Based at Kalihi Valley Station</h2>
+      <p class="text-white/70 leading-relaxed">
+        Hoku.fm is headquartered in Kalihi, one of Honolulu&#x2019;s most diverse and vibrant neighborhoods.
+        We chose Kalihi because it represents the Hawai&#x02BB;i that mainstream media often overlooks — a
+        community rich in culture, resilience, and stories worth telling. Our location isn&#x2019;t just an
+        address; it&#x2019;s a statement about who we serve.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

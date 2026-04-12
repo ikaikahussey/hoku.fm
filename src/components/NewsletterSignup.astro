@@ -1,0 +1,38 @@
+---
+interface Props {
+  dark?: boolean;
+}
+
+const { dark = false } = Astro.props;
+---
+
+<div class:list={['py-12', dark ? '' : 'bg-sand']}>
+  <div class="section-container text-center max-w-xl mx-auto">
+    <h3 class:list={['text-2xl font-bold mb-2', dark ? 'text-white' : 'text-black']}>
+      Stay informed.
+    </h3>
+    <p class:list={['mb-6', dark ? 'text-white/70' : 'text-slate']}>
+      Get the Hoku Briefing every Friday.
+    </p>
+    <form
+      name="newsletter"
+      method="POST"
+      data-netlify="true"
+      class="flex flex-col sm:flex-row gap-3 justify-center"
+    >
+      <input type="hidden" name="form-name" value="newsletter" />
+      <input
+        type="email"
+        name="email"
+        required
+        placeholder="you@example.com"
+        class="px-4 py-3 rounded bg-white text-charcoal border border-slate/20
+               focus:outline-none focus:ring-2 focus:ring-gold
+               sm:w-72"
+      />
+      <button type="submit" class="btn-primary">
+        Subscribe
+      </button>
+    </form>
+  </div>
+</div>
