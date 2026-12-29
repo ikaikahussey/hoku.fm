@@ -1,0 +1,362 @@
+---
+// Hoku Mobile: a standalone page with its own header and footer.
+// The waitlist form is stored by Netlify Forms, which reads it from the built HTML.
+import mark from '../assets/hoku-compass-mark.svg';
+import islands from '../assets/mobile/islands.svg';
+import { SITE } from '../lib/config';
+
+const title = 'Hoku Mobile: phone service for all of Hawaiʻi';
+const description =
+  'Phone service for all of Hawaiʻi. Bring your own device to Hoku Mobile, a mobile service in formation.';
+const canonicalUrl = new URL('/mobile/', SITE.url).toString();
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="theme-color" content="#000000" />
+<link rel="canonical" href={canonicalUrl} />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:site_name" content="Hoku Mobile" />
+<meta name="twitter:card" content="summary" />
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero">
+  <header class="in top">
+    <a class="logo" href="#top" id="top" aria-label="Hoku Mobile"><img src={mark.src} alt="" width="40" height="40"><span class="w"><b>HOKU</b>MOBILE</span></a>
+    <nav aria-label="Main">
+      <a href="#your-phone">Your phone</a><a href="#purpose">Our purpose</a><a href="#pledge">The pledge</a><a href="#how">How it works</a><a href="#questions">Questions</a>
+    </nav>
+  </header>
+  <div class="in pitch" id="main">
+    <div>
+      <h1>Phone service for all of Hawaiʻi.</h1>
+      <p class="start">Bring your own device.</p>
+      <p class="lede">Keep the phone you own and your 808 number. A fixed share of revenue will pay for Hawaiian language programming.</p>
+      <div class="acts"><a class="btn gold" href="#join">Join the pilot waitlist</a><a class="btn line" href="#check">Check your phone</a></div>
+      <p class="pre">The company is in formation. Nothing is for sale yet.</p>
+    </div>
+    <img class="mark" src={islands.src} alt="Map of the Hawaiian Islands with the Hoku star" width="560" height="380">
+  </div>
+</div>
+
+<main>
+<section class="byod band" id="your-phone">
+  <div class="in">
+    <div>
+      <h2>Bring your own device</h2>
+      <p class="big">You do not need to buy a phone. If yours is unlocked and supports eSIM, it can join the pilot.</p>
+      <ul class="keep">
+        <li><b>Keep your phone</b>iPhone or Android. No trade-in and no device payment plan.</li>
+        <li><b>Keep your 808 number</b>You move it to us when you activate.</li>
+        <li><b>Switch from where you are</b>Service arrives by eSIM, so there is no store visit and no card to wait for.</li>
+      </ul>
+    </div>
+    <div class="phones" role="img" aria-label="Three different phones, each showing the Hoku star">
+      <div class="ph a"><span><img src={mark.src} alt=""></span></div>
+      <div class="ph b"><span><img src={mark.src} alt=""></span></div>
+      <div class="ph c"><span><img src={mark.src} alt=""></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="check band" id="check">
+  <div class="in">
+    <div>
+      <h2>Check your phone</h2>
+      <p class="sub">Two things decide whether a phone can come with you. Look up both here. Your answers stay on this page.</p>
+    </div>
+    <div>
+      <fieldset>
+        <legend>Is it unlocked?</legend>
+        <div class="how">
+          <p><b>iPhone:</b> open Settings, General, About. Next to Carrier Lock, look for “No SIM restrictions”.</p>
+          <p><b>Android:</b> ask the carrier that sold it to you. A phone bought unlocked is ready.</p>
+        </div>
+        <div class="opts">
+          <label for="lock-yes"><input type="radio" name="lock" id="lock-yes" value="yes">Yes</label>
+          <label for="lock-no"><input type="radio" name="lock" id="lock-no" value="no">No</label>
+          <label for="lock-unsure"><input type="radio" name="lock" id="lock-unsure" value="unsure">Not sure</label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Does it support eSIM?</legend>
+        <div class="how">
+          <p><b>Any phone:</b> dial *#06#. If an EID number is listed, the phone supports eSIM.</p>
+          <p><b>No EID shown?</b> Some phones leave it out. Look for “Add eSIM” in the SIM or mobile settings.</p>
+        </div>
+        <div class="opts">
+          <label for="esim-yes"><input type="radio" name="esim" id="esim-yes" value="yes">Yes</label>
+          <label for="esim-no"><input type="radio" name="esim" id="esim-no" value="no">No</label>
+          <label for="esim-unsure"><input type="radio" name="esim" id="esim-unsure" value="unsure">Not sure</label>
+        </div>
+      </fieldset>
+      <div class="result" role="status"><h3 id="res-h">Answer both questions</h3><p id="res-p">The result appears here.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="purpose faqs band" id="purpose">
+  <div class="in">
+    <div>
+      <h2>Built for all of Hawaiʻi</h2>
+      <p class="sub">Hoku is being built to carry Hawaiʻi’s calls, its news and its language.</p>
+    </div>
+    <dl>
+      <div><dt>Every island</dt><dd>The waitlist is open from Niʻihau to Hawaiʻi Island. Bring the phone you already own.</dd></div>
+      <div><dt>One star</dt><dd><a href="/">Hoku.fm</a> is Hawaiʻi’s independent media network. Hoku Mobile joins it under one name and one star.</dd></div>
+      <div><dt>ʻŌlelo Hawaiʻi</dt><dd>A fixed share of revenue goes to Hawaiian language programming, before any profit is counted.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="pledge band" id="pledge">
+  <div class="in">
+    <h2>Part of every bill goes to ʻōlelo Hawaiʻi</h2>
+    <p>A fixed percentage of revenue goes to Hawaiian language programming. It is taken from revenue, not from profit, so it is paid whether or not the company makes money that month.</p>
+    <div class="bill" role="img" aria-label="A bill split into three parts: network cost, operations, and Hawaiian language programming">
+      <span class="net">Network cost</span><span class="ops">Operations</span><span class="olelo">ʻŌlelo Hawaiʻi programming</span>
+    </div>
+    <p class="note">Illustration only, not to scale. The percentage and the recipients will be published before the first line is activated.</p>
+  </div>
+</section>
+
+<section class="band" id="how">
+  <div class="in">
+    <h2>How the service works</h2>
+    <ol class="steps">
+      <li><h3>We buy service wholesale</h3><p>Calls, texts and data run on one of the major U.S. networks, with that network's coverage. We will name the network before launch.</p></li>
+      <li><h3>You bring your phone</h3><p>Pick a plan online, move your number, and activate by eSIM on the device you already have. Physical SIMs come later.</p></li>
+      <li><h3>Part of each bill is set aside</h3><p>The pledged share is set aside from every payment and directed to Hawaiian language programming.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band faqs" id="questions">
+  <div class="in">
+    <h2>Questions</h2>
+    <dl class="faq">
+      <div><dt>Do I have to buy a new phone?</dt><dd>No. Bring your own device. The pilot needs an unlocked phone that supports eSIM.</dd></div>
+      <div><dt>What if my phone is still locked?</dt><dd>Ask your current carrier to unlock it. Carriers set their own conditions, and many require the phone to be paid off.</dd></div>
+      <div><dt>Will every unlocked eSIM phone work?</dt><dd>We will confirm your model against the network before you move your number.</dd></div>
+      <div><dt>Can I buy a plan today?</dt><dd>No. The company is forming and no plans are for sale. This site only collects interest for a pilot.</dd></div>
+      <div><dt>What does joining the waitlist commit me to?</dt><dd>Nothing. You can decline when the pilot opens.</dd></div>
+      <div><dt>What will plans cost?</dt><dd>Prices are not set. Waitlist members see them first.</dd></div>
+      <div><dt>How big is the pilot?</dt><dd>A few hundred lines. If more people sign up, lines are offered in waitlist order.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="join band" id="join">
+  <div class="in">
+    <div class="txt">
+      <h2>Join the pilot waitlist</h2>
+      <p>No payment and no commitment. We email you when the pilot opens.</p>
+      <p>Tell us which phone you would bring and we can check it against the network first.</p>
+    </div>
+    <div class="card">
+      <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+        <input type="hidden" name="form-name" value="waitlist">
+        <p class="hp" aria-hidden="true"><label for="bot-field">Leave this empty <input id="bot-field" name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+        <label for="name">Name <input id="name" name="name" autocomplete="name" required></label>
+        <label for="email">Email <input id="email" name="email" type="email" autocomplete="email" required></label>
+        <div class="row">
+          <label for="island">Island
+            <select id="island" name="island" autocomplete="off" required>
+              <option value="">Choose</option>
+              <option>Hawaiʻi</option><option>Maui</option><option>Molokaʻi</option><option>Lānaʻi</option>
+              <option>Oʻahu</option><option>Kauaʻi</option><option>Niʻihau</option><option>Outside Hawaiʻi</option>
+            </select>
+          </label>
+          <label for="lines">Lines you would move
+            <select id="lines" name="lines" autocomplete="off" required>
+              <option value="">Choose</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option><option>5 or more</option>
+            </select>
+          </label>
+        </div>
+        <div class="row">
+          <label for="device">Phone you would bring (optional)
+            <input id="device" name="device" placeholder="Make and model" autocomplete="off" maxlength="80"></label>
+          <label for="carrier">Current carrier (optional)
+            <select id="carrier" name="carrier" autocomplete="off">
+              <option value="">Choose</option>
+              <option>Verizon</option><option>AT&amp;T</option><option>T-Mobile</option><option>Other</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn gold" type="submit" id="submit">Join the waitlist</button>
+        <p class="msg" id="msg" role="status" hidden></p>
+        <p class="fine">We use these details only to contact you about the pilot and to size it. We do not sell or share them.</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="in"><p>Hoku Mobile is a brand of a private company in formation. This site is not an offer of telecommunications service.</p><p><a href="/">Hoku.fm</a></p></div></footer>
+
+
+<script is:inline>
+{
+const $ = id => document.getElementById(id);
+
+// Phone check
+const pick = n => document.querySelector(`input[name=${n}]:checked`)?.value;
+const showResult = () => {
+  const lock = pick('lock'), esim = pick('esim');
+  let r;
+  if (esim === 'no') r = ['Not for the pilot', 'The pilot is eSIM only. Physical SIMs come later, so you can still [join the waitlist].'];
+  else if (!lock || !esim) r = ['Answer both questions', 'The result appears here.'];
+  else if (lock === 'no') r = ['Unlock it first', 'Ask your current carrier to unlock the phone. You can [join the waitlist] while you wait.'];
+  else if (lock === 'unsure' || esim === 'unsure') r = ['One more thing to look up', 'Use the steps above, or ask your current carrier. You can [join the waitlist] now and confirm later.'];
+  else r = ['Your phone can come with you', 'It meets both pilot requirements. We will confirm the model against the network before you switch. Next, [join the waitlist].'];
+  $('res-h').textContent = r[0];
+  // Text in [brackets] becomes a link to the sign-up form.
+  $('res-p').replaceChildren(...r[1].split(/[[\]]/).map((t, i) => i % 2 ? Object.assign(document.createElement('a'), { href: '#join', textContent: t }) : t));
+};
+document.querySelectorAll('.check input').forEach(i => i.addEventListener('change', showResult));
+showResult();
+
+// Waitlist. Sign-ups are stored by Netlify Forms, so they save only on the deployed site.
+const form = $('waitlist'), msg = $('msg'), btn = $('submit');
+const preview = self !== top || /^(localhost|127\.)/.test(location.hostname);
+const say = (text, kind) => { msg.textContent = text; msg.className = 'msg ' + kind; msg.hidden = false; };
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!form.checkValidity()) {
+    say('Fill in your name, a valid email, your island and the number of lines.', 'warn');
+    form.querySelector(':invalid').focus();
+    return;
+  }
+  if (preview) { say('Preview only. This sign-up was not saved. Sign-ups are saved on the live site.', 'warn'); return; }
+  btn.disabled = true;
+  try {
+    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
+    if (!r.ok) throw new Error(r.status);
+    form.reset();
+    say('Mahalo. You are on the waitlist. We will email you when the pilot opens.', 'ok');
+  } catch { say('We could not save your sign-up. Check your connection and try again.', 'warn'); }
+  btn.disabled = false;
+});
+}
+</script>
+</body>
+</html>
+
+<style is:global>
+/* hoku.fm's palette and Helvetica stack. One light theme, as on hoku.fm. Black opens; gold = bring your own device; sand = the pledge; navy = sign-up. */
+:root{color-scheme:light;--gold:#d4a843;--navy:#0b1d3a;--ocean:#0e4d6b;--sand:#f2ede4;--slate:#52616f;--deep:#000;--on-gold:#000;--on-deep:#fff;--soft:rgb(255 255 255/.72);
+--bg:#f8f6f2;--ink:#1c1c1c;--muted:var(--slate);--line:#d6d2ca;--field:#fff;--accent:var(--ocean);
+--display:"Helvetica Neue",Helvetica,Arial,sans-serif;--body:var(--display)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.55 var(--body);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);font-weight:900;letter-spacing:-.025em;color:#000;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,4.4vw,3.5rem)}
+h1>span{display:block}
+h2{font-size:clamp(1.9rem,3.8vw,2.8rem)}
+h3{font-size:1.2rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+.hero h1,.join h2,.result h3{color:#fff}
+p{margin:0}
+a{color:inherit;text-decoration:underline}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.in{max-width:1180px;margin:0 auto;padding:0 20px}
+.band{padding:72px 0}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#000;padding:10px;z-index:2}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:4px;font:700 1rem var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--on-gold)}
+.btn.line{border-color:currentColor}
+.btn:hover{filter:brightness(1.07)}
+
+.hero{background:var(--deep);color:var(--on-deep)}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding-top:18px;padding-bottom:18px}
+.logo{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.w{font-size:1.4rem;font-weight:300;letter-spacing:-.025em;line-height:1}.w b{font-weight:900}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px;font-weight:600}
+.top nav a{text-decoration:none;padding:10px 0}
+.top nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.pitch{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding-top:44px;padding-bottom:80px}
+.pitch .mark{width:100%;height:auto;max-width:560px;justify-self:end;display:block}
+.start{margin-top:20px;font-size:clamp(1.5rem,3vw,2.1rem);font-weight:700;line-height:1.25;color:var(--gold)}
+.purpose .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
+.purpose dl{margin:0;display:grid}.purpose dl div{border-top:1px solid var(--line);padding:20px 0}.purpose dt{font-weight:700;font-size:1.2rem;letter-spacing:-.015em;color:#000}.purpose dd{margin:4px 0 0;color:var(--muted)}
+.pitch p.lede{margin-top:22px;font-size:1.22rem;line-height:1.5;color:var(--soft);max-width:33em}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.pre{margin-top:22px;font-size:.98rem;color:var(--soft)}
+
+.byod{background:var(--gold);color:var(--on-gold)}
+.byod .in{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.byod p.big{font-size:1.22rem;line-height:1.5;margin-top:18px}
+.keep{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:14px}
+.keep li{border-top:2px solid var(--on-gold);padding-top:12px}
+.keep b{display:block;font-size:1.12rem}
+.phones{display:flex;align-items:flex-end;justify-content:center;gap:clamp(10px,2vw,22px)}
+.ph{flex:0 1 auto;background:var(--deep);padding:7px;position:relative}
+.ph>span{display:grid;place-items:center;height:100%;background:var(--navy)}
+.ph img{width:58%;display:block}
+.ph.a{width:27%;aspect-ratio:9/18;border-radius:22px;padding:22px 7px}.ph.a::after{content:"";position:absolute;left:50%;bottom:5px;width:16px;height:16px;border-radius:50%;border:2px solid var(--gold);transform:translateX(-50%)}
+.ph.b{width:35%;aspect-ratio:9/19.5;border-radius:30px}.ph.b>span{border-radius:24px}.ph.b::after{content:"";position:absolute;left:50%;top:15px;width:30%;height:9px;border-radius:9px;background:var(--on-gold);transform:translateX(-50%)}
+.ph.c{width:30%;aspect-ratio:9/19;border-radius:12px}.ph.c>span{border-radius:7px}.ph.c::after{content:"";position:absolute;left:50%;top:14px;width:9px;height:9px;border-radius:50%;background:var(--on-gold);transform:translateX(-50%)}
+
+.check .in{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.sub{margin-top:14px;color:var(--muted);max-width:36em}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:22px 0}
+legend{float:left;width:100%;font:700 1.25rem/1.2 var(--display);letter-spacing:-.015em;color:#000;padding:0}
+legend+*{clear:both}
+.how{padding-top:10px;color:var(--muted)}
+.how b{color:var(--ink)}
+.how p+p{margin-top:6px}
+.opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.opts label{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:8px 18px;border:2px solid var(--line);border-radius:4px;font-weight:600;cursor:pointer}
+.opts label:has(:checked){border-color:var(--accent)}
+.opts label:has(:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.opts input{accent-color:var(--accent);width:18px;height:18px;margin:0;outline:0}
+.result{background:var(--navy);color:#fff;border-radius:8px;padding:22px 24px}
+.result h3{color:var(--gold)}.result a{color:var(--gold);font-weight:700;text-underline-offset:3px}.result p{margin-top:6px}
+
+.pledge{background:var(--sand)}
+.pledge .in{display:grid;gap:22px}
+.pledge p{max-width:42em}
+.bill{display:flex;border-radius:4px;overflow:hidden;font-weight:700;min-height:92px}
+.bill span{display:flex;align-items:flex-end;padding:12px 16px;line-height:1.2}
+.bill .net{flex:5;background:#fff}
+.bill .ops{flex:3;background:#d9d2c3}
+.bill .olelo{flex:3;background:var(--gold);color:var(--on-gold)}
+.note{font-size:.95rem;color:var(--muted)}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:30px 0 0;padding:0;list-style:none}
+.steps p,.faq dd{color:var(--muted)}
+.steps p{margin-top:8px}
+.faqs{border-top:1px solid var(--line)}
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:28px 56px;margin:30px 0 0}
+.faq dt{font-weight:700;font-size:1.1rem}
+.faq dd{margin:4px 0 0}
+
+.join{background:var(--navy);color:#fff}
+.join .in{display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:start}
+.join .txt p{margin-top:18px;color:var(--soft);font-size:1.15rem}
+.card{background:#fff;color:var(--ink);border-radius:8px;padding:28px}
+form{display:grid;gap:16px}
+.card label{display:grid;gap:5px;font-weight:600}
+.card input,.card select{font:inherit;font-weight:400;color:var(--ink);background:var(--field);border:1px solid #7c8b84;border-radius:4px;padding:10px 12px;min-height:46px;width:100%}
+.card :focus-visible{outline-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.fine{font-size:.95rem;color:var(--muted)}
+.msg{font-weight:600;border-radius:10px;padding:12px 14px;border:2px solid var(--accent)}
+.msg.warn{border-color:#b8152b;color:#b8152b}
+.msg[hidden]{display:none}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--navy);color:var(--soft);font-size:.95rem}
+footer .in{border-top:1px solid rgb(255 255 255/.15);padding-top:26px;padding-bottom:40px}
+@media(max-width:860px){.purpose .in,.pitch,.byod .in,.check .in,.join .in{grid-template-columns:minmax(0,1fr);gap:36px}.pitch .mark{max-width:460px;justify-self:start}.steps,.faq{grid-template-columns:minmax(0,1fr)}.band{padding:54px 0}.pitch{padding-top:20px;padding-bottom:56px}.phones{max-width:420px}}
+@media(max-width:560px){.row{grid-template-columns:minmax(0,1fr)}.top nav{gap:0 18px}.bill{flex-direction:column}.bill span{padding:14px 16px}.card{padding:20px}.acts .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
