@@ -12,8 +12,6 @@ export const SITE = {
 
 export const NAV_LINKS = [
   { label: 'Mobile', href: '/mobile' },
-  { label: 'About', href: '/about' },
-  { label: 'Partners', href: '/partners' },
 ];
 
 export const CATEGORIES = [

@@ -61,7 +61,7 @@ Deployed via Netlify. Build configuration is in `netlify.toml`.
 ```
 src/
   layouts/       Shared page layout
-  pages/         Astro pages (index, about, partners, 404)
+  pages/         Astro pages (index, mobile, 404). Files starting with _ are kept but not published
   components/    Astro + Preact components
   lib/           Config and Airtable client
   styles/        Global CSS + Tailwind
