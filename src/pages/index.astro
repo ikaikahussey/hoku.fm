@@ -2,7 +2,6 @@
 // The whole public site: one logo, the Hoku Mobile waitlist and the facts a sign-up needs.
 // The form is stored by Netlify Forms, which reads it from the built HTML.
 // Earlier pages are kept as _corporate.astro, _mobile.astro, _about.astro, _partners.astro and _news.astro, which Astro does not publish.
-import mark from '../assets/hoku-compass-mark-black.svg';
 import { SITE } from '../lib/config';
 
 const title = 'Hoku Mobile waitlist';
@@ -15,6 +14,7 @@ const url = new URL('/', SITE.url).toString();
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
+<meta name="theme-color" content="#063b45" />
 <meta name="description" content="Join the Hoku Mobile waitlist." />
 <link rel="canonical" href={url} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -23,8 +23,8 @@ const url = new URL('/', SITE.url).toString();
 <meta property="og:url" content={url} />
 </head>
 <body>
-<header><h1><img src={mark.src} alt="" width="44" height="44" /><span><b>HOKU</b> MOBILE</span></h1></header>
-<main>
+<div class="top">
+<header><h1><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><path d="M50 2 56 38 50 32 44 38ZM98 50 62 56 68 50 62 44ZM50 98 44 62 50 68 56 62ZM2 50 38 44 32 50 38 56Z" /><circle cx="50" cy="50" r="12" /></svg><span><b>HOKU</b> MOBILE</span></h1></header>
 <section id="join">
   <h2>Limited pilot</h2>
   <p class="lead">A few hundred lines. First come, first served.</p>
@@ -39,7 +39,9 @@ const url = new URL('/', SITE.url).toString();
   </form>
   <p id="msg" role="status"></p>
 </section>
+</div>
 
+<main>
 <section>
   <h2>Bring your own device</h2>
   <p>You do not need to buy a phone. If yours is unlocked and supports eSIM, it can join the limited pilot.</p>
@@ -96,10 +98,10 @@ const url = new URL('/', SITE.url).toString();
   <details><summary>How big is the pilot?</summary><p>It is limited to a few hundred lines. They are offered first come, first served, in waitlist order.</p></details>
 </section>
 </main>
-<footer>
+<footer><div>
   <h2>About</h2>
   <p>Hoku.fm is a new media and telecommunications corporation whose mission is to promote Hawaiian voices, language, and self-determination.</p>
-</footer>
+</div></footer>
 
 <script is:inline>
 {
@@ -147,26 +149,34 @@ form.addEventListener('submit', async e => {
 </html>
 
 <style is:global>
-:root{color-scheme:light;--side:clamp(24px,7vw,96px)}
+/* Sea for the ground, coral for the star and the one button. */
+:root{color-scheme:light;--sea:#063b45;--coral:#ff7a59;--side:clamp(24px,7vw,96px)}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#000;font:400 1rem/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
-header,main,footer{max-width:calc(480px + 2*var(--side));padding:0 var(--side)}
-header{padding-top:64px}
+body{margin:0;background:#fff;color:#12262a;font:400 1rem/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
+header,main,#join,footer div{max-width:calc(480px + 2*var(--side));padding:0 var(--side)}
+.top,footer{background:var(--sea);color:#fff}
+.top{padding:56px 0 48px}
+main{padding-top:64px}
+h1 path{fill:var(--coral)}
+h1 circle{fill:none;stroke:var(--coral);stroke-width:3}
+main h2{color:var(--sea)}
 h1{display:flex;align-items:center;gap:12px;margin:0 0 48px;font-size:1.5rem;font-weight:300;line-height:1;letter-spacing:-.01em}
 h1 b{font-weight:900}
 h2{margin:0 0 12px;font-size:1.375rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 p{margin:0}
-section{margin-bottom:64px}
-#join{max-width:360px}
-.lead{margin-bottom:24px}
+main section{margin-bottom:64px}
+#join{scroll-margin-top:0}
+form,#msg{max-width:360px}
+.lead{margin-bottom:24px;text-wrap:balance}
 form{display:grid}
 form[hidden]{display:none}
 form label{margin-bottom:6px;font-size:.9375rem}
-.field{width:100%;height:48px;margin-bottom:20px;padding:0 14px;border:1px solid #767676;border-radius:4px;background:#fff;color:#000;font:inherit}
-button{height:48px;margin-top:4px;border:0;border-radius:4px;background:#000;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-button:hover{background:#333}
-button:disabled{opacity:.5;cursor:default}
-:focus-visible{outline:2px solid #000;outline-offset:2px}
+.field:focus-visible{outline-color:var(--coral)}
+.field{width:100%;height:48px;margin-bottom:20px;padding:0 14px;border:0;border-radius:4px;background:#fff;color:#12262a;font:inherit}
+button{height:48px;margin-top:4px;border:0;border-radius:4px;background:var(--coral);color:var(--sea);font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#ff9478}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .hp{position:absolute;left:-9999px}
 #msg{min-height:1.6em;margin-top:16px}
 ul{margin:16px 0 0;padding:0;list-style:none}
@@ -176,13 +186,13 @@ legend{padding:0;margin-bottom:6px;font-weight:700}
 fieldset p+p{margin-top:6px}
 .opts{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:8px}
 .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
-.opts input{width:20px;height:20px;margin:0;accent-color:#000}
-#result{font-weight:700}
+.opts input{width:20px;height:20px;margin:0;accent-color:var(--sea)}
+#result{font-weight:700;color:var(--sea)}
 a{color:inherit;text-underline-offset:3px}
-details{border-top:1px solid #ccc}
-details:last-child{border-bottom:1px solid #ccc}
+details{border-top:1px solid #c5d3d5}
+details:last-child{border-bottom:1px solid #c5d3d5}
 summary{padding:12px 0;font-weight:700;cursor:pointer}
 details p{padding-bottom:16px}
-footer{padding-bottom:64px}
+footer{padding:40px 0 48px}
 footer h2{font-size:1rem;margin-bottom:4px}
 </style>
