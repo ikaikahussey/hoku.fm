@@ -24,6 +24,7 @@ const url = new URL('/', SITE.url).toString();
 </head>
 <body>
 <div class="top">
+<svg class="waves" viewBox="0 0 600 600" aria-hidden="true"><circle cx="600" cy="600" r="150" /><circle cx="600" cy="600" r="260" /><circle cx="600" cy="600" r="370" /><circle cx="600" cy="600" r="480" /><circle cx="600" cy="600" r="590" /></svg>
 <header><h1><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><path d="M50 2 56 38 50 32 44 38ZM98 50 62 56 68 50 62 44ZM50 98 44 62 50 68 56 62ZM2 50 38 44 32 50 38 56Z" /><circle cx="50" cy="50" r="12" /></svg><span><b>HOKU</b> MOBILE</span></h1></header>
 <section id="join">
   <h2>A locally-owned phone service which supports ʻōlelo Hawaiʻi media</h2>
@@ -43,6 +44,13 @@ const url = new URL('/', SITE.url).toString();
 
 <main>
 <section>
+  <svg class="art y" viewBox="0 0 320 240" aria-hidden="true">
+    <rect class="r" x="62" y="66" width="86" height="200" rx="14" /><rect class="w" x="70" y="88" width="70" height="122" />
+    <rect class="r" x="166" y="38" width="98" height="230" rx="18" /><rect class="w" x="173" y="45" width="84" height="200" rx="11" /><rect class="r" x="200" y="52" width="30" height="8" rx="4" />
+    <circle class="r" cx="105" cy="149" r="17" /><path class="line w2" d="m97 149 6 6 11-12" />
+    <circle class="r" cx="215" cy="142" r="24" /><path class="line w2" d="m204 142 8 8 15-17" />
+  </svg>
+  <div>
   <h2>Bring your own device</h2>
   <p>You do not need to buy a phone. If yours is unlocked and supports eSIM, it can join the limited pilot.</p>
   <ul>
@@ -50,9 +58,15 @@ const url = new URL('/', SITE.url).toString();
     <li><b>Keep your 808 number.</b> You move it to us when you activate.</li>
     <li><b>Switch from where you are.</b> Service arrives by eSIM, so there is no store visit and no card to wait for.</li>
   </ul>
+  </div>
 </section>
 
 <section id="check">
+  <svg class="art d" viewBox="0 0 320 240" aria-hidden="true">
+    <path class="line y1" d="M120 114V84a40 40 0 0 1 78-13" /><rect class="g" x="98" y="112" width="124" height="96" rx="12" />
+    <path class="line r2" d="m134 160 18 18 36-38" />
+  </svg>
+  <div>
   <h2>Check your phone</h2>
   <fieldset>
     <legend>Is it unlocked?</legend>
@@ -75,19 +89,40 @@ const url = new URL('/', SITE.url).toString();
     </div>
   </fieldset>
   <p id="result" role="status"></p>
+  </div>
 </section>
 
 <section>
+  <svg class="art y" viewBox="0 0 320 240" aria-hidden="true">
+    <path class="r" d="M0 240v-34l58-44 34 22 68-62 62 58 36-24 62 46v38z" />
+    <path class="line r3" d="m160 66-20 66M160 66l20 66M147 108h26M160 66v-8" /><circle class="r" cx="160" cy="54" r="8" />
+    <path class="line r3" d="M136 78a34 34 0 0 1 0-48M184 78a34 34 0 0 0 0-48M118 94a58 58 0 0 1 0-80M202 94a58 58 0 0 0 0-80" />
+  </svg>
+  <div>
   <h2>The network</h2>
   <p>Launching in 2027, HOKU Mobile will purchase carrier service wholesale on major networks.</p>
+  </div>
 </section>
 
 <section>
+  <svg class="art d" viewBox="0 0 320 240" aria-hidden="true">
+    <path class="g" d="M44 40h118a14 14 0 0 1 14 14v74a14 14 0 0 1-14 14H92l-30 28v-28H44a14 14 0 0 1-14-14V54a14 14 0 0 1 14-14z" />
+    <path class="r" d="M113 62c-18 6-28 20-28 36a18 18 0 1 0 20-18c1-6 5-10 11-13z" />
+    <path class="w" d="M208 92h68a12 12 0 0 1 12 12v50a12 12 0 0 1-12 12h-10v24l-26-24h-32a12 12 0 0 1-12-12v-50a12 12 0 0 1 12-12z" />
+    <path class="line r3" d="M226 110h32" /><circle class="line r3" cx="242" cy="137" r="13" />
+    <path class="line y3" d="M128 170h44a10 10 0 0 1 10 10v24a10 10 0 0 1-10 10h-10v16l-18-16h-16a10 10 0 0 1-10-10v-24a10 10 0 0 1 10-10z" />
+  </svg>
+  <div>
   <h2>Hoʻolau i ka ʻŌlelo</h2>
-  <p>A portion of company marginal revenues will be dedicated to the development of new ʻōlelo Hawaiʻi media.</p>
+  <p>A portion of company net revenues will be dedicated to the development of new ʻōlelo Hawaiʻi media.</p>
+  </div>
 </section>
 
 <section>
+  <svg class="art y" viewBox="0 0 320 240" aria-hidden="true">
+    <path class="line r1" d="M122 88c0-24 17-40 40-40s40 15 40 37c0 32-39 32-39 66" /><circle class="r" cx="163" cy="190" r="12" />
+  </svg>
+  <div>
   <h2>Questions</h2>
   <details><summary>Do I have to buy a new phone?</summary><p>No. Bring your own device. The pilot needs an unlocked phone that supports eSIM.</p></details>
   <details><summary>What if my phone is still locked?</summary><p>Ask your current carrier to unlock it. Carriers set their own conditions, and many require the phone to be paid off.</p></details>
@@ -96,6 +131,7 @@ const url = new URL('/', SITE.url).toString();
   <details><summary>What does joining the waitlist commit me to?</summary><p>Nothing. You can decline when the pilot opens.</p></details>
   <details><summary>What will plans cost?</summary><p>Prices are not set. Waitlist members see them first.</p></details>
   <details><summary>How big is the pilot?</summary><p>It is limited to a few hundred lines. They are offered first come, first served, in waitlist order.</p></details>
+  </div>
 </section>
 </main>
 <footer><div>
@@ -194,6 +230,21 @@ details{border-top:1px solid #dccfd0}
 details:last-child{border-bottom:1px solid #dccfd0}
 summary{padding:12px 0;font-weight:700;cursor:pointer}
 details p{padding-bottom:16px}
+.top{position:relative;overflow:hidden}
+.top>:not(.waves){position:relative}
+.waves{display:none;position:absolute;right:0;bottom:0;height:100%;fill:none;stroke:var(--yellow);stroke-width:14}
+.waves circle:nth-child(n+2){opacity:.7}.waves circle:nth-child(n+3){opacity:.45}.waves circle:nth-child(n+4){opacity:.28}.waves circle:nth-child(n+5){opacity:.15}
+.art{display:block;width:100%;max-width:360px;margin-bottom:24px;border-radius:4px}
+.art.y{background:var(--yellow)}.art.d{background:var(--red)}
+.art .r{fill:var(--red)}.art .g{fill:var(--yellow)}.art .w{fill:#fff}
+.art .line{fill:none;stroke-width:6;stroke-linecap:round;stroke-linejoin:round}
+.art .r1{stroke:var(--red);stroke-width:22}.art .y1{stroke:var(--yellow);stroke-width:18}.art .r2{stroke:var(--red);stroke-width:14}.art .r3{stroke:var(--red)}.art .y3{stroke:var(--yellow)}.art .w2{stroke:#fff;stroke-width:5}
+@media(min-width:1200px){.waves{display:block}}
+@media(min-width:1000px){
+  main{max-width:calc(920px + 2*var(--side))}
+  main section{display:grid;grid-template-columns:480px 360px;justify-content:space-between;align-items:start}
+  .art{order:1;margin:0}
+}
 footer{padding:40px 0 48px}
 footer h2{font-size:1rem;margin-bottom:4px}
 </style>
