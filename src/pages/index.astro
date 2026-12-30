@@ -25,6 +25,7 @@ const url = new URL('/', SITE.url).toString();
 <body>
 <main>
   <h1><img src={mark.src} alt="" width="44" height="44" /><span><b>HOKU</b> MOBILE</span></h1>
+  <p class="line">Part of your phone bill will help to support ʻōlelo Hawaiʻi</p>
   <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
     <input type="hidden" name="form-name" value="waitlist" />
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
@@ -69,8 +70,9 @@ form.addEventListener('submit', async e => {
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#fff;color:#000;font:400 1rem/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif}
 main{width:100%;max-width:360px;padding:40px 24px}
-h1{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 48px;font-size:1.5rem;font-weight:300;line-height:1;letter-spacing:-.01em}
+h1{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 0 24px;font-size:1.5rem;font-weight:300;line-height:1;letter-spacing:-.01em}
 h1 b{font-weight:900}
+.line{margin:0 0 40px;text-align:center;text-wrap:balance}
 form{display:grid}
 form[hidden]{display:none}
 label{margin-bottom:6px;font-size:.9375rem}
