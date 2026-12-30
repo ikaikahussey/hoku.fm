@@ -25,7 +25,9 @@ const url = new URL('/', SITE.url).toString();
 <body>
 <header><h1><img src={mark.src} alt="" width="44" height="44" /><span><b>HOKU</b> MOBILE</span></h1></header>
 <main>
-<section id="join" aria-label="Waitlist">
+<section id="join">
+  <h2>Limited pilot</h2>
+  <p class="lead">A few hundred lines. First come, first served.</p>
   <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
     <input type="hidden" name="form-name" value="waitlist" />
     <p class="hp" aria-hidden="true"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
@@ -40,7 +42,7 @@ const url = new URL('/', SITE.url).toString();
 
 <section>
   <h2>Bring your own device</h2>
-  <p>You do not need to buy a phone. If yours is unlocked and supports eSIM, it can join the pilot.</p>
+  <p>You do not need to buy a phone. If yours is unlocked and supports eSIM, it can join the limited pilot.</p>
   <ul>
     <li><b>Keep your phone.</b> iPhone or Android. No trade-in and no device payment plan.</li>
     <li><b>Keep your 808 number.</b> You move it to us when you activate.</li>
@@ -91,7 +93,7 @@ const url = new URL('/', SITE.url).toString();
   <details><summary>Can I buy a plan today?</summary><p>No. No plans are for sale yet. This page only collects interest for a pilot.</p></details>
   <details><summary>What does joining the waitlist commit me to?</summary><p>Nothing. You can decline when the pilot opens.</p></details>
   <details><summary>What will plans cost?</summary><p>Prices are not set. Waitlist members see them first.</p></details>
-  <details><summary>How big is the pilot?</summary><p>A few hundred lines. If more people sign up, lines are offered in waitlist order.</p></details>
+  <details><summary>How big is the pilot?</summary><p>It is limited to a few hundred lines. They are offered first come, first served, in waitlist order.</p></details>
 </section>
 </main>
 <footer>
@@ -133,7 +135,7 @@ form.addEventListener('submit', async e => {
     const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(form)).toString() });
     if (!r.ok) throw new Error(r.status);
     form.hidden = true;
-    msg.textContent = 'You’re on the waitlist.';
+    msg.textContent = 'You’re on the waitlist. Lines are offered in sign-up order.';
   } catch {
     msg.textContent = 'That didn’t go through. Please try again.';
   }
@@ -156,6 +158,7 @@ h2{margin:0 0 12px;font-size:1.375rem;font-weight:700;line-height:1.25;letter-sp
 p{margin:0}
 section{margin-bottom:64px}
 #join{max-width:360px}
+.lead{margin-bottom:24px}
 form{display:grid}
 form[hidden]{display:none}
 form label{margin-bottom:6px;font-size:.9375rem}
