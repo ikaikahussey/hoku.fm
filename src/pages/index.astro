@@ -14,7 +14,7 @@ const url = new URL('/', SITE.url).toString();
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{title}</title>
-<meta name="theme-color" content="#063b45" />
+<meta name="theme-color" content="#640d18" />
 <meta name="description" content="A locally-owned phone service which supports ʻōlelo Hawaiʻi media. Join the waitlist for the limited pilot." />
 <link rel="canonical" href={url} />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -149,17 +149,17 @@ form.addEventListener('submit', async e => {
 </html>
 
 <style is:global>
-/* Sea for the ground, coral for the star and the one button. */
-:root{color-scheme:light;--sea:#063b45;--coral:#ff7a59;--side:clamp(24px,7vw,96px)}
+/* Red for the ground, yellow for the star and the one button. */
+:root{color-scheme:light;--red:#640d18;--yellow:#ffc82e;--side:clamp(24px,7vw,96px)}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#12262a;font:400 1rem/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
+body{margin:0;background:#fff;color:#241416;font:400 1rem/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
 header,main,#join,footer div{max-width:calc(480px + 2*var(--side));padding:0 var(--side)}
-.top,footer{background:var(--sea);color:#fff}
+.top,footer{background:var(--red);color:#fff}
 .top{padding:56px 0 48px}
 main{padding-top:64px}
-h1 path{fill:var(--coral)}
-h1 circle{fill:none;stroke:var(--coral);stroke-width:3}
-main h2{color:var(--sea)}
+h1 path{fill:var(--yellow)}
+h1 circle{fill:none;stroke:var(--yellow);stroke-width:3}
+main h2{color:var(--red)}
 h1{display:flex;align-items:center;gap:12px;margin:0 0 48px;font-size:1.5rem;font-weight:300;line-height:1;letter-spacing:-.01em}
 h1 b{font-weight:900}
 h2{margin:0 0 12px;font-size:1.375rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
@@ -172,10 +172,10 @@ form,#msg{max-width:360px}
 form{display:grid}
 form[hidden]{display:none}
 form label{margin-bottom:6px;font-size:.9375rem}
-.field:focus-visible{outline-color:var(--coral)}
-.field{width:100%;height:48px;margin-bottom:20px;padding:0 14px;border:0;border-radius:4px;background:#fff;color:#12262a;font:inherit}
-button{height:48px;margin-top:4px;border:0;border-radius:4px;background:var(--coral);color:var(--sea);font:inherit;font-weight:700;cursor:pointer}
-button:hover{background:#ff9478}
+.field:focus-visible{outline-color:var(--yellow)}
+.field{width:100%;height:48px;margin-bottom:20px;padding:0 14px;border:0;border-radius:4px;background:#fff;color:#241416;font:inherit}
+button{height:48px;margin-top:4px;border:0;border-radius:4px;background:var(--yellow);color:var(--red);font:inherit;font-weight:700;cursor:pointer}
+button:hover{background:#ffd765}
 button:disabled{opacity:.6;cursor:default}
 :focus-visible{outline:2px solid currentColor;outline-offset:2px}
 .hp{position:absolute;left:-9999px}
@@ -187,11 +187,11 @@ legend{padding:0;margin-bottom:6px;font-weight:700}
 fieldset p+p{margin-top:6px}
 .opts{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:8px}
 .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
-.opts input{width:20px;height:20px;margin:0;accent-color:var(--sea)}
-#result{font-weight:700;color:var(--sea)}
+.opts input{width:20px;height:20px;margin:0;accent-color:var(--red)}
+#result{font-weight:700;color:var(--red)}
 a{color:inherit;text-underline-offset:3px}
-details{border-top:1px solid #c5d3d5}
-details:last-child{border-bottom:1px solid #c5d3d5}
+details{border-top:1px solid #dccfd0}
+details:last-child{border-bottom:1px solid #dccfd0}
 summary{padding:12px 0;font-weight:700;cursor:pointer}
 details p{padding-bottom:16px}
 footer{padding:40px 0 48px}
