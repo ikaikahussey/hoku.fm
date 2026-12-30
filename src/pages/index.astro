@@ -27,6 +27,7 @@ const url = new URL('/', SITE.url).toString();
 <svg class="waves" viewBox="0 0 600 600" aria-hidden="true"><circle cx="600" cy="600" r="150" /><circle cx="600" cy="600" r="260" /><circle cx="600" cy="600" r="370" /><circle cx="600" cy="600" r="480" /><circle cx="600" cy="600" r="590" /></svg>
 <header><h1><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><path d="M50 2 56 38 50 32 44 38ZM98 50 62 56 68 50 62 44ZM50 98 44 62 50 68 56 62ZM2 50 38 44 32 50 38 56Z" /><circle cx="50" cy="50" r="12" /></svg><span><b>HOKU</b> MOBILE</span></h1></header>
 <section id="join">
+  <p class="soon">Coming soon</p>
   <h2>A locally-owned phone service which supports ʻōlelo Hawaiʻi media</h2>
   <p class="lead">Sign up today to join the limited pilot of 1,000 lines. First come, first served.</p>
   <form id="waitlist" name="waitlist" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -195,6 +196,7 @@ p{margin:0}
 main section{margin-bottom:64px}
 #join{scroll-margin-top:0}
 form,#msg{max-width:360px}
+.soon{margin-bottom:8px;color:var(--yellow);font-size:1.125rem;font-weight:700}
 #join h2{font-size:clamp(1.625rem,5vw,2rem);line-height:1.2;text-wrap:balance}
 .lead{margin-bottom:24px;text-wrap:balance}
 form{display:grid}
