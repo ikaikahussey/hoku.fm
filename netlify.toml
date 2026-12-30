@@ -12,6 +12,12 @@
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=120, stale-while-revalidate=300"
 
+# The waitlist is the front page for now.
+[[redirects]]
+  from = "/mobile"
+  to = "/"
+  status = 302
+
 [[redirects]]
   from = "/*"
   to = "/404"
