@@ -23,6 +23,7 @@ const url = new URL('/', SITE.url).toString();
 <meta property="og:url" content={url} />
 </head>
 <body>
+<canvas id="stars" aria-hidden="true"></canvas>
 <div class="top">
 <header><h1><svg viewBox="0 0 100 100" width="44" height="44" aria-hidden="true"><path d="M50 2 56 38 50 32 44 38ZM98 50 62 56 68 50 62 44ZM50 98 44 62 50 68 56 62ZM2 50 38 44 32 50 38 56Z" /><circle cx="50" cy="50" r="12" /></svg><span><b>HOKU</b> MOBILE</span></h1></header>
 <section id="join">
@@ -108,6 +109,28 @@ const url = new URL('/', SITE.url).toString();
 {
 const $ = id => document.getElementById(id);
 
+// Starfield: each star fades in and out on its own time. It holds still for people who ask for less motion.
+const sky = $('stars'), pen = sky.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)');
+const stars = Array.from({ length: 260 }, () => ({ x: Math.random(), y: Math.random(), r: .6 + Math.random() ** 3 * 1.4, speed: .5 + Math.random() * 1.6, start: Math.random() * 7, gold: Math.random() < .2 }));
+const draw = t => {
+  const w = innerWidth, h = innerHeight, k = Math.min(devicePixelRatio || 1, 2);
+  if (sky.width !== Math.round(w * k) || sky.height !== Math.round(h * k)) { sky.width = Math.round(w * k); sky.height = Math.round(h * k); }
+  pen.setTransform(k, 0, 0, k, 0, 0);
+  pen.clearRect(0, 0, w, h);
+  for (const s of stars.slice(0, Math.min(260, Math.round(w * h / 5000)))) {
+    pen.globalAlpha = still.matches ? .55 : .08 + .82 * (.5 + .5 * Math.sin(t / 1000 * s.speed + s.start)) ** 2;
+    pen.fillStyle = s.gold ? '#ffc82e' : '#fff';
+    pen.beginPath();
+    pen.arc(s.x * w, s.y * h, s.r, 0, 7);
+    pen.fill();
+  }
+};
+let last = -99;
+const tick = t => { if (t - last > 45) { last = t; draw(t); } if (!still.matches) requestAnimationFrame(tick); };
+requestAnimationFrame(tick);
+still.addEventListener('change', () => requestAnimationFrame(tick));
+addEventListener('resize', () => draw(last));
+
 // Phone check. Text in [brackets] becomes a link to the sign-up form.
 const pick = n => document.querySelector(`input[name=${n}]:checked`)?.value;
 const check = () => {
@@ -150,17 +173,17 @@ form.addEventListener('submit', async e => {
 </html>
 
 <style is:global>
-/* Red for the ground, yellow for the star and the one button. */
+/* Red for the ground, yellow for the logo star, headings and the one button. */
 :root{color-scheme:light;--red:#640d18;--yellow:#ffc82e;--side:clamp(24px,7vw,96px)}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:#241416;font:400 1rem/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
+#stars{position:fixed;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none}
+body{margin:0;background:var(--red);color:#fff;font:400 1rem/1.6 "Helvetica Neue",Helvetica,Arial,sans-serif}
 header,main,#join,footer div{max-width:calc(480px + 2*var(--side));padding:0 var(--side)}
-.top,footer{background:var(--red);color:#fff}
 .top{padding:56px 0 48px}
-main{padding-top:64px}
+main{padding-top:16px}
 h1 path{fill:var(--yellow)}
 h1 circle{fill:none;stroke:var(--yellow);stroke-width:3}
-main h2{color:var(--red)}
+main h2{color:var(--yellow)}
 h1{display:flex;align-items:center;gap:12px;margin:0 0 48px;font-size:1.5rem;font-weight:300;line-height:1;letter-spacing:-.01em}
 h1 b{font-weight:900}
 h2{margin:0 0 12px;font-size:1.375rem;font-weight:700;line-height:1.25;letter-spacing:-.01em}
@@ -189,13 +212,13 @@ legend{padding:0;margin-bottom:6px;font-weight:700}
 fieldset p+p{margin-top:6px}
 .opts{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:8px}
 .opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}
-.opts input{width:20px;height:20px;margin:0;accent-color:var(--red)}
-#result{font-weight:700;color:var(--red)}
+.opts input{width:20px;height:20px;margin:0;accent-color:var(--yellow);color-scheme:dark}
+#result{font-weight:700}
 a{color:inherit;text-underline-offset:3px}
-details{border-top:1px solid #dccfd0}
-details:last-child{border-bottom:1px solid #dccfd0}
+details{border-top:1px solid #ffffff40}
+details:last-child{border-bottom:1px solid #ffffff40}
 summary{padding:12px 0;font-weight:700;cursor:pointer}
 details p{padding-bottom:16px}
-footer{padding:40px 0 48px}
-footer h2{font-size:1rem;margin-bottom:4px}
+footer{padding:0 0 64px}
+footer h2{color:var(--yellow);font-size:1rem;margin-bottom:4px}
 </style>
