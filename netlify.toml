@@ -12,14 +12,6 @@
     Access-Control-Allow-Origin = "*"
     Cache-Control = "public, max-age=120, stale-while-revalidate=300"
 
-# Temporary: the front page sends visitors to Hoku Mobile until the news feed is
-# ready. Delete this block to bring the front page back.
-[[redirects]]
-  from = "/"
-  to = "/mobile/"
-  status = 302
-  force = true
-
 [[redirects]]
   from = "/*"
   to = "/404"

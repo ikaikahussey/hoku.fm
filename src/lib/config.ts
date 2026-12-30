@@ -6,7 +6,7 @@ export const SITE = {
     "Hoku.fm is a digital-first native media network based in Kalihi, Honolulu, Hawai\u02BBi. Your curated source for Hawai\u02BBi news from across the islands.",
   url: 'https://hoku.fm',
   defaultOgImage: '/images/og-default.png',
-  email: 'partnerships@hoku.fm',
+  email: 'hello@hoku.fm',
   location: 'Kalihi Valley Station \u00B7 Honolulu, HI',
 };
 
